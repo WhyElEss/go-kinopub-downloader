@@ -28,7 +28,7 @@ import (
 // the mounted filesystem and starts multi-gigabyte downloads, so it was only
 // ever meant for loopback (or, with -lan, a home network). Putting it on a
 // public hostname needs an actual barrier, and this is it. The design is
-// deliberately the same as the one already proven on the bluesky-feedgen admin
+// deliberately the same as the one already proven on the bsky-feedgen admin
 // page — the two projects are maintained together and a second design would be
 // a second set of mistakes:
 //

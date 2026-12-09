@@ -120,7 +120,7 @@ With a password set (below) every request needs a session, the LAN included, and
 
 ### The app's own login
 
-Not in upstream. This server holds your kino.pub session, walks a mounted filesystem and writes gigabytes into a media library, so publishing it without a real barrier is not an option. The design is the same one already running on the [bluesky-feedgen](https://github.com/WhyElEss/homespun-feedgen) admin page: the two projects are maintained together, and a second design would be a second set of mistakes.
+Not in upstream. This server holds your kino.pub session, walks a mounted filesystem and writes gigabytes into a media library, so publishing it without a real barrier is not an option. The design is the same one already running on the [bsky-feedgen](https://github.com/WhyElEss/bsky-feedgen) admin page: the two projects are maintained together, and a second design would be a second set of mistakes.
 
 **1. The password.** Only an scrypt hash is stored, and only in the environment:
 
@@ -272,7 +272,7 @@ The choice is stored in the settings **on the server**, so it is the same on eve
 
 Both themes are built on CSS variables: components carry no per-theme colour duplicates, and switching is a swap of one variable set.
 
-The values are the bluesky-feedgen admin palette, shared between the two projects, and every colour has exactly one job: **blue** (`#2563eb` by day, `#6ea8fe` by night) is the only accent — buttons, the active nav item, focus, a running download; **green** is success; **orange** is only ever a warning (paused, retrying after an error); **red** is an error. The accent used to be gold, which left orange meaning both "act on this" and "look at this" — "downloading" and "paused" differed only in saturation of one hue. Surfaces are flat: one background colour, a 1px line, no glow and no gradients.
+The values are the bsky-feedgen admin palette, shared between the two projects, and every colour has exactly one job: **blue** (`#2563eb` by day, `#6ea8fe` by night) is the only accent — buttons, the active nav item, focus, a running download; **green** is success; **orange** is only ever a warning (paused, retrying after an error); **red** is an error. The accent used to be gold, which left orange meaning both "act on this" and "look at this" — "downloading" and "paused" differed only in saturation of one hue. Surfaces are flat: one background colour, a 1px line, no glow and no gradients.
 
 Text contrast against the card is measured rather than eyeballed: every step clears 4.5:1 in both themes except the quietest one (`slate-600`, 3.59:1 dark and 4.13:1 light), which is the version string, log timestamps and the DEBUG level.
 
