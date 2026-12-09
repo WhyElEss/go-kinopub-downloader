@@ -12,23 +12,25 @@
 # a session, LAN included, and the app may also be published on one public
 # hostname through the Cloudflare Tunnel below. Set the hash first:
 #
-#   docker compose run --rm kinopub-gui -hash-password
+#   docker compose run --rm go-kinopub-downloader -hash-password
 #
 # and paste the line it prints into deploy/auth.env. Two files, not one:
 # auth.env holds what the APP needs and is read literally; .env holds what
 # COMPOSE substitutes into this file. See README for the whole sequence,
 # including the second factor.
 
+name: go-kinopub-downloader
+
 services:
-  kinopub-gui:
+  go-kinopub-downloader:
     build:
       context: ..
       dockerfile: Dockerfile
       args:
         # Shown in the UI; the in-app updater is disabled in this build.
         VERSION: nas
-    image: kinopub-gui:nas
-    container_name: kinopub-gui
+    image: go-kinopub-downloader:nas
+    container_name: go-kinopub-downloader
     restart: unless-stopped
 
     # A fork bomb inside the container stays inside it. The `pids` controller IS
@@ -121,8 +123,8 @@ services:
       # (totp.json, 0600) once one is enrolled from the UI. A named volume
       # rather than a path inside the repo: a checkout or an rsync of the
       # sources must never be able to wipe the saved login. Read it with
-      #   docker run --rm -v kinopub-config:/c alpine cat /c/kinopub/gui.json
-      - kinopub-config:/config
+      #   docker run --rm -v go-kinopub-downloader_config:/c alpine cat /c/kinopub/gui.json
+      - config:/config
       # The media library the downloads go into. The folder picker in the UI
       # browses the container's filesystem, so what is mounted here is exactly
       # what can be chosen as an output folder.
@@ -137,7 +139,7 @@ services:
   # keeps the image current and so the tunnel is recreated with the app it
   # fronts. Same arrangement as the feedgen box.
   #
-  # The tunnel's Service URL is http://kinopub-gui:8765 — the container name on
+  # The tunnel's Service URL is http://go-kinopub-downloader:8765 — the container name on
   # this project's own network, so the origin is reached without going back out
   # through the host's published port.
   #
@@ -148,7 +150,7 @@ services:
   # LAN-only install.
   cloudflared:
     image: cloudflare/cloudflared:latest
-    container_name: cloudflared-kinopub
+    container_name: cloudflared-go-kinopub-downloader
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     pids_limit: 128
@@ -160,7 +162,8 @@ services:
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     depends_on:
-      - kinopub-gui
+      - go-kinopub-downloader
 
 volumes:
-  kinopub-config:
+  config:
+    name: go-kinopub-downloader_config

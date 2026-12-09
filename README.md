@@ -131,7 +131,7 @@ kinopub-gui [flags]
 **1. Пароль.** Хранится только scrypt-хеш, и только в окружении:
 
 ```bash
-docker compose run --rm kinopub-gui -hash-password
+docker compose run --rm go-kinopub-downloader -hash-password
 ```
 
 Спросит дважды с выключённым эхом и напечатает строку `KINOPUB_AUTH_PASSWORD_HASH=…` — её нужно вставить в `deploy/auth.env` руками (см. `deploy/auth.env.example`). Сама команда **ничего не сохраняет**: она работает внутри контейнера, куда этот файл даже не примонтирован. Минимум 12 символов.
@@ -150,7 +150,7 @@ docker compose run --rm kinopub-gui -hash-password
 - **код работает один раз** — принятый шаг запоминается, так что подсмотренный через плечо код отвергается до конца своего окна;
 - код проверяется **строго после** пароля: неверный пароль не должен ничего сообщать о коде и не тратит шаг;
 - **нечитаемый секрет запрещает вход** и называет файл, который надо удалить, вместо тихого падения до одного фактора;
-- заблокировались? `docker exec kinopub-gui rm /config/totp.json` — перезапуск не нужен. Из окружения: убрать `KINOPUB_AUTH_TOTP_SECRET` и перезапустить.
+- заблокировались? `docker exec go-kinopub-downloader rm /config/totp.json` — перезапуск не нужен. Из окружения: убрать `KINOPUB_AUTH_TOTP_SECRET` и перезапустить.
 
 Прочее, что стоит знать: одна учётная запись (имя по умолчанию `admin`, меняется `KINOPUB_AUTH_USER`), неверное имя и неверный пароль дают **один и тот же** ответ; сессии живут на сервере, в cookie только случайный токен; вход действует **30 дней с момента входа, как бы часто им ни пользовались** — лимита простоя нет, и использование срок не продлевает, так что украденная cookie стоит не больше месяца; сессии хранятся в `/config/kinopub/sessions.json` (0600) в виде SHA-256 от токена, а не самого токена, поэтому передеплой не разлогинивает, а копия тома — не копия cookie; новый хэш пароля или изменённый `KINOPUB_AUTH_TOTP_SECRET` обнуляют все сессии, включение 2FA со страницы разлогинивает все остальные браузеры, а **Настройки → Безопасность** показывают все браузеры, где выполнен вход, с кнопкой выхода для любого из них или для всех, кроме текущего; неудачные попытки ограничены — 5 на клиента и 20 суммарно за 15 минут, причём за клиента считается `CF-Connecting-IP`, а общий лимит остаётся на случай, если этот заголовок подделали.
 
@@ -291,8 +291,8 @@ docker compose run --rm kinopub-gui -hash-password
 Для NAS/Raspberry Pi в репозитории есть `Dockerfile` (UI + статический бинарник + ffmpeg) и `deploy/docker-compose.yml`. Собирается под ту же архитектуру, на которой запускается — на Pi это нативный arm64, без эмуляции.
 
 ```bash
-git clone https://github.com/WhyElEss/go-kinopub-downloader ~/kinopub-gui
-cd ~/kinopub-gui/deploy
+git clone https://github.com/WhyElEss/go-kinopub-downloader ~/go-kinopub-downloader
+cd ~/go-kinopub-downloader/deploy
 # поправьте volumes (папка медиатеки) и TZ под себя
 docker compose up -d --build
 ```
@@ -306,7 +306,8 @@ docker compose up -d --build
 - второй фактор, если он включён, лежит в `/config/totp.json` — то есть в том же именованном томе, что настройки и токены kino.pub, и переживает пересборку образа;
 - выбор папки в интерфейсе показывает файловую систему **контейнера** — доступно ровно то, что вы примонтировали (в примере `/mnt/share/Media` → `/media`);
 - `user: "1000:1000"` — файлы пишутся от имени хозяина медиатеки, а не от root;
-- `/config` (настройки и зашифрованные токены kino.pub) лежит в именованном томе `kinopub-config`, а не в папке репозитория — иначе `git clone`/rsync поверх исходников стёр бы сохранённый вход. Посмотреть содержимое: `docker run --rm -v kinopub-config:/c alpine cat /c/kinopub/gui.json`;
+- `/config` (настройки и зашифрованные токены kino.pub) лежит в именованном томе `go-kinopub-downloader_config`, а не в папке репозитория — иначе `git clone`/rsync поверх исходников стёр бы сохранённый вход. Посмотреть содержимое: `docker run --rm -v go-kinopub-downloader_config:/c alpine cat /c/kinopub/gui.json`;
+- до декабря 2026 compose-проект назывался `deploy`, контейнер `kinopub-gui`, а том `deploy_kinopub-config`. С новым файлом том называется `go-kinopub-downloader_config`; старый нужно один раз скопировать, иначе вход и настройки начнутся с нуля: `docker compose down` **до** `git pull`, затем `docker volume create go-kinopub-downloader_config && docker run --rm -v deploy_kinopub-config:/from:ro -v go-kinopub-downloader_config:/to alpine cp -a /from/. /to/`, затем `docker compose up -d --build`. Service URL туннеля становится `http://go-kinopub-downloader:8765`;
 - `KINOPUB_OUTPUT_DIR` задаёт папку загрузки при первом запуске (дальше значение берётся из настроек);
 - `/etc/machine-id` монтируется с хоста: ключ шифрования токенов выводится из него, а без файла он подменяется идентификатором загрузки, который меняется при каждой перезагрузке — и вход приходилось бы повторять. Этот файл на хосте читается всеми, так что шифрование защищает от переноса `credentials.enc` на другую машину, но **не** от того, у кого уже есть доступ к самому серверу;
 - у контейнера есть `pids_limit`, ротация журнала (10 МБ × 3) и healthcheck на `/api/auth/meta`; лимита памяти нет и быть не может — ядро Raspberry Pi OS загружается с `cgroup_disable=memory`, и Docker такой лимит молча отбрасывает (`docker info` печатает «No memory limit support»);
