@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // indexOf returns the index of the first occurrence of val in args, or -1.

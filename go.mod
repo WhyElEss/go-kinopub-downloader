@@ -1,4 +1,4 @@
-module github.com/ZioSHik/kinopub-gui
+module github.com/WhyElEss/go-kinopub-downloader
 
 go 1.26.3
 

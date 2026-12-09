@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/backoff"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/ratelimit"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/backoff"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/ratelimit"
 )
 
 // Config holds the scheduler's tunable parameters.

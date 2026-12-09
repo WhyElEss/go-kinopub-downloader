@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // fakeEnv builds an EnvLookupFunc from a map.

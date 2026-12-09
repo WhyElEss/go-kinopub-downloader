@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // DefaultTimeout is the window the picker waits for input before defaulting to

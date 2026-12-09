@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/services/proxyprovider"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/proxyprovider"
 )
 
 // randomKey returns n cryptographically-random bytes for signing proxy URLs.

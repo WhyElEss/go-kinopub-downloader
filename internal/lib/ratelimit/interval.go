@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // Interval enforces a minimum time gap between successive Wait() calls.

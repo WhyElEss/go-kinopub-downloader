@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // byteSink records both percentage and byte progress updates.

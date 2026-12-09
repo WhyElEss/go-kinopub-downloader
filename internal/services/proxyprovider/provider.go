@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/net/proxy"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/httpx"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/httpx"
 )
 
 // EnvLookupFunc abstracts os.Getenv for testability.

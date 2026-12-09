@@ -77,7 +77,7 @@ func TestVerifyAsset(t *testing.T) {
 // password-protected server published through the tunnel into one with no
 // accounts at all.
 func TestUpdateRepoIsThisFork(t *testing.T) {
-	if updateRepo != "WhyElEss/kinopub-gui" {
+	if updateRepo != "WhyElEss/go-kinopub-downloader" {
 		t.Errorf("updateRepo = %q, want this fork", updateRepo)
 	}
 }

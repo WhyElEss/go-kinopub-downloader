@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/fsutil"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/fsutil"
 )
 
 // engine orchestrates the download workflow using injected dependencies.

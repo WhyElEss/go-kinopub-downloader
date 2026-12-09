@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // trackHLS is an HLSDownloader that returns a fixed track list from

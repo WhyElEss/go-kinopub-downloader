@@ -3,7 +3,7 @@ package hlsdownloader
 import (
 	"testing"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // --- Variant helpers -----------------------------------------------------

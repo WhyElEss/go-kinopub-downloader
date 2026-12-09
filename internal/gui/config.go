@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/app/kinopub"
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/fsutil"
-	"github.com/ZioSHik/kinopub-gui/internal/services/outputlayout"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/app/kinopub"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/fsutil"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/outputlayout"
 )
 
 // defaultUserAgent matches the CLI: Cloudflare's cf_clearance is bound to the

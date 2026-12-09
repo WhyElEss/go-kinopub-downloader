@@ -3,7 +3,7 @@ package gui
 import (
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // eventReporter implements domain.ProgressReporter plus every optional progress

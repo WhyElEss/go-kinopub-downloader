@@ -1,12 +1,12 @@
 <p align="right"><a href="README.md">Русский</a> · <b>English</b></p>
 
-# kino.pub downloader · GUI
+# go-kinopub-downloader
 
 **An app for downloading from [kino.pub](https://kino.pub), with a real interface.** Run it and it opens as a browser tab. Browse the catalog, preview a title right in the player, and download — movies and whole series, with every audio track and subtitle. While it downloads you see per-episode progress: speed and how much is left.
 
 You sign in once, with a short device code. Nothing heavy under it — a single file, no Electron, no Node (a Go server with the React UI built in). Run it and you're set.
 
-> **This is a fork of [ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)**, adapted for running on a home server. What differs from upstream: [folder and file-name templates](#6-file-names-and-folders) instead of the fixed `Title/Season NN/SNNENN` layout, a [`-lan`](#flags) flag for access over a local IP, a `-no-self-update` flag, and a [Docker build](#running-on-a-home-server-docker).
+> **This project started as a fork of [ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)** ("upstream" below) and has grown into a project of its own for running on a home server; the old fork `WhyElEss/kinopub-gui` is archived. Among what differs from upstream: [folder and file-name templates](#6-file-names-and-folders) instead of the fixed `Title/Season NN/SNNENN` layout, a [`-lan`](#flags) flag for access over a local IP, a `-no-self-update` flag, and a [Docker build](#running-on-a-home-server-docker).
 
 <p align="center">
   <img src="docs/screenshots/catalog.png" alt="kino.pub downloader" width="900">
@@ -67,19 +67,19 @@ You sign in once, with a short device code. Nothing heavy under it — a single 
 
 ## Install & run
 
-There are no prebuilt binaries: neither this fork nor upstream publishes GitHub releases (`ZioSHik/kinopub-gui/releases` is empty). Build it one of two ways.
+There are no prebuilt binaries: neither this project nor upstream publishes GitHub releases (`ZioSHik/kinopub-gui/releases` is empty). Build it one of two ways.
 
 ### Option A — Docker (home server, NAS, Raspberry Pi)
 
-The primary path in this fork — see [Running on a home server](#running-on-a-home-server-docker). Nothing to install besides Docker: ffmpeg and the UI are already in the image.
+The primary path in this project — see [Running on a home server](#running-on-a-home-server-docker). Nothing to install besides Docker: ffmpeg and the UI are already in the image.
 
 ### Option B — build from source
 
 You need Go 1.26+ and Node 20+ (only to build the UI; not at runtime).
 
 ```bash
-git clone https://github.com/WhyElEss/kinopub-gui
-cd kinopub-gui
+git clone https://github.com/WhyElEss/go-kinopub-downloader
+cd go-kinopub-downloader
 make run          # builds the web UI, builds the GUI binary, and launches it
 ```
 
@@ -93,7 +93,7 @@ make gui          # build the ./kinopub-gui binary
 
 The binary is self-contained: the React UI is embedded via `go:embed` and the built `web/dist` is committed, so `go build ./cmd/kinopub-gui` works without Node (`make web` regenerates it when you touch the frontend). `make release-gui` cross-compiles for every platform, and `make dmg` packages the macOS app.
 
-> `go install github.com/ZioSHik/kinopub-gui/cmd/kinopub-gui@latest` installs **upstream**, without this fork's changes: the module path in `go.mod` is still upstream's, so that every import didn't have to be rewritten. For the fork, use `make` or Docker.
+> The module path is `github.com/WhyElEss/go-kinopub-downloader`, so `go install github.com/WhyElEss/go-kinopub-downloader/cmd/kinopub-gui@latest` builds this project too, using the committed `web/dist` rather than rebuilding the UI. The binary is still called `kinopub-gui`.
 
 Your own builds aren't signed by Apple or Microsoft, so macOS and Windows warn on first launch (**Privacy & Security → Open Anyway** / **More info → Run anyway**). Credentials are stored encrypted at `~/.config/kinopub/credentials.enc` (`%USERPROFILE%\.config\kinopub\credentials.enc` on Windows).
 
@@ -152,9 +152,9 @@ If a session expires while a page is open, the form arrives **over** it: a film 
 
 ### Updating
 
-Updating the fork means `git pull` and a rebuild (`make run`, or `docker compose up -d --build` for the container).
+Updating means `git pull` and a rebuild (`make run`, or `docker compose up -d --build` for the container).
 
-Upstream's in-app updater is still in the code, but there is nothing here for it to find: it looks for releases in `ZioSHik/kinopub-gui`, and there are none — **Settings → Software update** simply shows the current version. In the container it is switched off with `-no-self-update` and says so in the UI.
+Upstream's in-app updater is still in the code, but there is nothing here for it to find: it looks for releases in `WhyElEss/go-kinopub-downloader`, and there are none — **Settings → Software update** simply shows the current version. In the container it is switched off with `-no-self-update` and says so in the UI.
 
 ---
 
@@ -291,7 +291,7 @@ Defaults for new downloads (output folders and path templates — separately for
 For a NAS or a Raspberry Pi the repo ships a `Dockerfile` (UI + static binary + ffmpeg) and `deploy/docker-compose.yml`. It builds for whatever architecture it runs on — native arm64 on a Pi, no emulation.
 
 ```bash
-git clone https://github.com/WhyElEss/kinopub-gui ~/kinopub-gui
+git clone https://github.com/WhyElEss/go-kinopub-downloader ~/kinopub-gui
 cd ~/kinopub-gui/deploy
 # adjust the volumes (your media library) and TZ
 docker compose up -d --build
@@ -372,7 +372,8 @@ make dev            # → http://localhost:5173
 ## Credits
 
 - The download engine and the hard parts it grew from (HLS, retries, encrypted creds, doctor): **[niazlv/kinopub-downloader](https://github.com/niazlv/kinopub-downloader)**.
-- The web interface, the catalog/player integration, and the packaging (`cmd/kinopub-gui`, `internal/gui`, `internal/services/kinopubapi`, `web/`): this project.
+- The web interface, the catalog/player integration, and the packaging (`cmd/kinopub-gui`, `internal/gui`, `internal/services/kinopubapi`, `web/`): **[ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)**, the upstream this project started from.
+- The path templates, LAN access, sign-in with 2FA, the series watcher and the Docker build: this project.
 
 ## License
 

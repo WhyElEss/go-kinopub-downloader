@@ -7,8 +7,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/services/kinopubapi"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/kinopubapi"
 )
 
 // How often followed series are re-checked, and the bounds the setting is

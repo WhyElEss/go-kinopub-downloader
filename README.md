@@ -1,12 +1,12 @@
 <p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-# kino.pub downloader · GUI
+# go-kinopub-downloader
 
 **Программа для скачивания с [kino.pub](https://kino.pub) с нормальным интерфейсом.** Запускаете — открывается вкладка в браузере. Ищете по каталогу, смотрите превью прямо в плеере и качаете: фильмы и сериалы целиком, со всеми озвучками и субтитрами. Пока идёт загрузка, видно прогресс по каждому эпизоду — скорость и сколько осталось.
 
 Войти нужно один раз, по короткому коду устройства. Внутри ничего лишнего: один файл, без Electron и без Node (Go-сервер со встроенным интерфейсом на React). Запустили — и пользуетесь.
 
-> **Это форк [ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)**, доработанный для запуска на домашнем сервере. Отличия от апстрима: [шаблоны папки и имени файла](#6-папка-и-имя-файла) вместо жёсткой раскладки `Название/Season NN/SNNENN`, флаг [`-lan`](#флаги) для доступа по локальному IP, флаг `-no-self-update` и [сборка в Docker](#запуск-на-домашнем-сервере-docker).
+> **Проект начинался как форк [ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)** (ниже — «апстрим») и вырос в отдельный проект для запуска на домашнем сервере; старый форк `WhyElEss/kinopub-gui` переведён в архив. Отличия от апстрима, среди прочего: [шаблоны папки и имени файла](#6-папка-и-имя-файла) вместо жёсткой раскладки `Название/Season NN/SNNENN`, флаг [`-lan`](#флаги) для доступа по локальному IP, флаг `-no-self-update` и [сборка в Docker](#запуск-на-домашнем-сервере-docker).
 
 <p align="center">
   <img src="docs/screenshots/catalog.png" alt="kino.pub downloader" width="900">
@@ -67,19 +67,19 @@
 
 ## Установка и запуск
 
-Готовых бинарников нет: ни в этом форке, ни в апстриме на GitHub релизы не опубликованы (`ZioSHik/kinopub-gui/releases` пуст). Собирайте одним из двух способов.
+Готовых бинарников нет: ни здесь, ни в апстриме на GitHub релизы не опубликованы (`ZioSHik/kinopub-gui/releases` пуст). Собирайте одним из двух способов.
 
 ### Вариант A — Docker (домашний сервер, NAS, Raspberry Pi)
 
-Основной способ в этом форке — см. [Запуск на домашнем сервере](#запуск-на-домашнем-сервере-docker). Ничего, кроме Docker, ставить не нужно: ffmpeg и интерфейс уже внутри образа.
+Основной способ в этом проекте — см. [Запуск на домашнем сервере](#запуск-на-домашнем-сервере-docker). Ничего, кроме Docker, ставить не нужно: ffmpeg и интерфейс уже внутри образа.
 
 ### Вариант B — сборка из исходников
 
 Понадобятся Go 1.26+ и Node 20+ (только для сборки интерфейса; во время работы не нужны).
 
 ```bash
-git clone https://github.com/WhyElEss/kinopub-gui
-cd kinopub-gui
+git clone https://github.com/WhyElEss/go-kinopub-downloader
+cd go-kinopub-downloader
 make run          # собирает веб-интерфейс, бинарник GUI и запускает его
 ```
 
@@ -93,7 +93,7 @@ make gui          # собрать бинарник ./kinopub-gui
 
 Бинарник самодостаточный: React-интерфейс встроен внутрь через `go:embed`, а собранный `web/dist` закоммичен — поэтому `go build ./cmd/kinopub-gui` работает и без Node (`make web` пересобирает интерфейс, если вы правили фронтенд). Кросс-сборку под все платформы делает `make release-gui`, а `make dmg` собирает macOS-приложение.
 
-> `go install github.com/ZioSHik/kinopub-gui/cmd/kinopub-gui@latest` ставит **апстрим**, без правок этого форка: путь модуля в `go.mod` остался апстримовым, чтобы не переписывать все импорты. Для форка — `make` или Docker.
+> Путь модуля — `github.com/WhyElEss/go-kinopub-downloader`, так что `go install github.com/WhyElEss/go-kinopub-downloader/cmd/kinopub-gui@latest` тоже соберёт этот проект, но без пересборки интерфейса (берётся закоммиченный `web/dist`). Бинарник по-прежнему называется `kinopub-gui`.
 
 Приложение не подписано сертификатом Apple и Microsoft, поэтому свою же сборку macOS и Windows при первом запуске покажут предупреждение (**Конфиденциальность и безопасность → Все равно открыть** / **Подробнее → Выполнить в любом случае**). Учётные данные хранятся в зашифрованном виде в `~/.config/kinopub/credentials.enc` (`%USERPROFILE%\.config\kinopub\credentials.enc` на Windows).
 
@@ -120,9 +120,9 @@ kinopub-gui [flags]
 
 ### Обновление
 
-Обновление форка — это `git pull` и пересборка (`make run`, а в Docker `docker compose up -d --build`).
+Обновление — это `git pull` и пересборка (`make run`, а в Docker `docker compose up -d --build`).
 
-Встроенный автообновлятор из апстрима остался в коде, но полагаться на него здесь не на что: он ищет релизы в `ZioSHik/kinopub-gui`, а их там нет, — **Настройки → Обновление ПО** просто покажет текущую версию. В контейнере он выключен флагом `-no-self-update` и сообщает об этом прямо в интерфейсе.
+Встроенный автообновлятор из апстрима остался в коде, но полагаться на него здесь не на что: он ищет релизы в `WhyElEss/go-kinopub-downloader`, а их там нет, — **Настройки → Обновление ПО** просто покажет текущую версию. В контейнере он выключен флагом `-no-self-update` и сообщает об этом прямо в интерфейсе.
 
 ### Вход в приложение
 
@@ -291,7 +291,7 @@ docker compose run --rm kinopub-gui -hash-password
 Для NAS/Raspberry Pi в репозитории есть `Dockerfile` (UI + статический бинарник + ffmpeg) и `deploy/docker-compose.yml`. Собирается под ту же архитектуру, на которой запускается — на Pi это нативный arm64, без эмуляции.
 
 ```bash
-git clone https://github.com/WhyElEss/kinopub-gui ~/kinopub-gui
+git clone https://github.com/WhyElEss/go-kinopub-downloader ~/kinopub-gui
 cd ~/kinopub-gui/deploy
 # поправьте volumes (папка медиатеки) и TZ под себя
 docker compose up -d --build
@@ -372,8 +372,8 @@ make dev            # → http://localhost:5173
 ## Благодарности
 
 - Движок загрузки и сложные части, из которых он вырос (HLS, повторы, шифрование учётных данных, доктор): **[niazlv/kinopub-downloader](https://github.com/niazlv/kinopub-downloader)**.
-- Веб-интерфейс, интеграция каталога/плеера и упаковка (`cmd/kinopub-gui`, `internal/gui`, `internal/services/kinopubapi`, `web/`): **[ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)**, апстрим этого форка.
-- Шаблоны путей, доступ по локальной сети и сборка в Docker: этот форк.
+- Веб-интерфейс, интеграция каталога/плеера и упаковка (`cmd/kinopub-gui`, `internal/gui`, `internal/services/kinopubapi`, `web/`): **[ZioSHik/kinopub-gui](https://github.com/ZioSHik/kinopub-gui)**, апстрим, с которого начался этот проект.
+- Шаблоны путей, доступ по локальной сети, вход с 2FA, наблюдение за сериалами и сборка в Docker: этот проект.
 
 ## Лицензия
 

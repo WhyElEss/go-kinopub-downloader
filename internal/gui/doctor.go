@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/services/doctor"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/doctor"
 )
 
 // DoctorRequest is the body of POST /api/doctor.

@@ -20,16 +20,19 @@ import (
 
 // updateRepo is the GitHub repository whose releases this binary updates from.
 //
-// This fork, NOT upstream. The fork carries the whole authentication layer —
-// password, sessions, the second factor, the Host guard — and upstream's
-// binaries do not. Pointing the self-updater at ZioSHik/kinopub-gui, as it was,
-// meant that one POST /api/update/apply from a signed-in session would replace
-// a password-protected server published through the tunnel with a build that
-// has no accounts at all. The fork publishes no releases today
-// (`gh release list --repo WhyElEss/kinopub-gui` is empty, 2026-12-03), so the
-// checker reports nothing to install and apply refuses — which is the correct
-// behaviour for an install that is built from source by docker compose.
-const updateRepo = "WhyElEss/kinopub-gui"
+// This repository, NOT ZioSHik/kinopub-gui, which it started from. This
+// project carries the whole authentication layer — password, sessions, the
+// second factor, the Host guard — and that one's binaries do not. Pointing the
+// self-updater at ZioSHik/kinopub-gui, as it was, meant that one
+// POST /api/update/apply from a signed-in session would replace a
+// password-protected server published through the tunnel with a build that
+// has no accounts at all. This repository publishes no releases
+// (`gh release list --repo WhyElEss/go-kinopub-downloader` is empty,
+// 2026-12-09; it was created that day from the archived fork
+// WhyElEss/kinopub-gui, and only its branches were pushed, never the tags), so
+// the checker reports nothing to install and apply refuses — which is the
+// correct behaviour for an install that is built from source by docker compose.
+const updateRepo = "WhyElEss/go-kinopub-downloader"
 
 // UpdateStatus describes the result of an update check.
 type UpdateStatus struct {

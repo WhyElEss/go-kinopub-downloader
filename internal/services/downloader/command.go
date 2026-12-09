@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // buildInputAuthOpts returns ffmpeg input options that inject authentication

@@ -9,9 +9,9 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/lib/credstore"
-	"github.com/ZioSHik/kinopub-gui/internal/services/kinopubapi"
-	"github.com/ZioSHik/kinopub-gui/internal/services/proxyprovider"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/credstore"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/kinopubapi"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/proxyprovider"
 )
 
 // kpDeviceInfo builds a friendly identity for the account's device list so the

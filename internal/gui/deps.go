@@ -15,16 +15,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/app/kinopub"
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/httpx"
-	"github.com/ZioSHik/kinopub-gui/internal/services/downloader"
-	"github.com/ZioSHik/kinopub-gui/internal/services/hlsdownloader"
-	"github.com/ZioSHik/kinopub-gui/internal/services/kinopubapi"
-	"github.com/ZioSHik/kinopub-gui/internal/services/outputlayout"
-	"github.com/ZioSHik/kinopub-gui/internal/services/proxyprovider"
-	"github.com/ZioSHik/kinopub-gui/internal/services/scheduler"
-	"github.com/ZioSHik/kinopub-gui/internal/services/statestore"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/app/kinopub"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/httpx"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/downloader"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/hlsdownloader"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/kinopubapi"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/outputlayout"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/proxyprovider"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/scheduler"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/statestore"
 )
 
 // buildEngineDeps constructs the engine dependencies for one run. The source is

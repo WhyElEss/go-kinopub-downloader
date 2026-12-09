@@ -16,9 +16,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/gui"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/termx"
-	"github.com/ZioSHik/kinopub-gui/web"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/gui"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/termx"
+	"github.com/WhyElEss/go-kinopub-downloader/web"
 )
 
 var version = "dev"

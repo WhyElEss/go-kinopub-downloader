@@ -9,7 +9,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/ZioSHik/kinopub-gui/internal/gui"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/gui"
 )
 
 // -hash-password turns a password into the line KINOPUB_AUTH_PASSWORD_HASH

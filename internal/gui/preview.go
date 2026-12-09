@@ -6,10 +6,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/services/kinopubapi"
-	"github.com/ZioSHik/kinopub-gui/internal/services/outputlayout"
-	"github.com/ZioSHik/kinopub-gui/internal/services/statestore"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/kinopubapi"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/outputlayout"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/services/statestore"
 )
 
 // PreviewEpisode is a single row in the series browser.

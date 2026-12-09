@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
 )
 
 // guiChooser implements domain.AudioChooser by surfacing the available audio

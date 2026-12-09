@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ZioSHik/kinopub-gui/internal/domain"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/logx"
-	"github.com/ZioSHik/kinopub-gui/internal/lib/termx"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/domain"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/logx"
+	"github.com/WhyElEss/go-kinopub-downloader/internal/lib/termx"
 )
 
 // Indentation (in columns) for each row kind in the live display. Bars are
