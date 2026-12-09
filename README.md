@@ -334,7 +334,7 @@ networks:
     external: true
 ```
 
-В Cloudflare опубликованное приложение туннеля указывает на `http://go-kinopub-downloader:8765`; в `deploy/.env` задайте этот адрес в `KINOPUB_PUBLIC_HOST`. До декабря 2026 туннель был сервисом `cloudflared` внутри `deploy/docker-compose.yml`, а токен лежал в `deploy/.env`: перенесите токен в `.env` туннеля и выполните `docker compose up -d --remove-orphans` в `deploy/`, чтобы убрать старый контейнер.
+В Cloudflare опубликованное приложение туннеля указывает на `http://go-kinopub-downloader:8765`; в `deploy/.env` задайте этот адрес в `KINOPUB_PUBLIC_HOST`. До декабря 2026 туннель был сервисом `cloudflared` внутри `deploy/docker-compose.yml`, а токен лежал в `deploy/.env`: выполните `docker compose down` в `deploy/` **до** `git pull`, перенесите токен в `.env` туннеля, затем `docker compose up -d` в обеих папках. Простого `up` после pull недостаточно: контейнер приложения остаётся привязан к старой сети и не запускается.
 
 ---
 

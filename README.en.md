@@ -334,7 +334,7 @@ networks:
     external: true
 ```
 
-In Cloudflare the tunnel's published application points at `http://go-kinopub-downloader:8765`; set `KINOPUB_PUBLIC_HOST` in `deploy/.env` to that hostname. Until December 2026 the tunnel was a `cloudflared` service inside `deploy/docker-compose.yml` with its token in `deploy/.env`; move the token to the tunnel's own `.env` and run `docker compose up -d --remove-orphans` in `deploy/` to drop the old container.
+In Cloudflare the tunnel's published application points at `http://go-kinopub-downloader:8765`; set `KINOPUB_PUBLIC_HOST` in `deploy/.env` to that hostname. Until December 2026 the tunnel was a `cloudflared` service inside `deploy/docker-compose.yml` with its token in `deploy/.env`; run `docker compose down` in `deploy/` **before** `git pull`, move the token to the tunnel's own `.env`, then `docker compose up -d` in both folders. A plain `up` after the pull is not enough: the app container keeps pointing at the old network and does not start.
 
 ---
 
